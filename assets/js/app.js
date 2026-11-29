@@ -564,9 +564,26 @@
       }).join('') + '</div></section>';
   }
 
+  function launchPreviewHtml() {
+    var preview = C.launchPreview;
+    if (!preview) return '';
+    var product = state.pkgs.find(function (p) { return preview.packageName.test(p.name); });
+    var action = product
+      ? '<a class="btn" href="#/package/' + esc(product.id) + '">' + esc(t('launch.product')) + '</a>'
+      : '<a class="btn" href="' + esc(C.discordUrl) + '" target="_blank" rel="noopener">' + esc(t('launch.updates')) + '</a>';
+
+    return '<section class="launch-preview" aria-labelledby="launch-title">' +
+      '<div class="launch-copy"><p class="launch-kicker">' + esc(t(product ? 'launch.out' : 'launch.next')) + '</p>' +
+      '<h2 id="launch-title">313 Weapon Pack V1</h2><p class="launch-desc">' + esc(t('launch.description')) + '</p>' +
+      '<div class="launch-actions">' + action +
+      '<a class="btn-2" href="' + esc(preview.guideUrl) + '" target="_blank" rel="noopener">' + esc(t('launch.guide')) + '</a></div></div>' +
+      '<div class="launch-art"><img src="' + esc(preview.image) + '" alt="" width="1280" height="720" loading="lazy" decoding="async"></div></section>';
+  }
+
   function homeHtml() {
     var hero = heroHtml(), highlights = highlightsHtml();
     var html = '<div class="wrap"><div class="home-top' + (hero && highlights ? ' with-highlights' : '') + '">' + hero + highlights + '</div>';
+    html += launchPreviewHtml();
     if (state.loading) {
       html += '<div class="sec-h"><h2>' + esc(t('drop.title')) + '</h2></div><div class="grid">' + skeletonCards(4) + '</div>';
     } else {

@@ -22,6 +22,13 @@ window.SITE_CONFIG = {
   newDrop: [7829601, 7829613, 7829611, 7829624],
   scriptsBundle: { id: 7829624, includes: [7829601, 7829613, 7829611] },
 
+  // Match the public Tebex listing once the featured release goes on sale.
+  launchPreview: {
+    packageName: /^313 Weapon Pack V1\b/i,
+    image: 'assets/img/weapon-pack-preview.jpg',
+    guideUrl: 'https://313-mods.gitbook.io/313-mods-docs/documentation/weapon-pack'
+  },
+
   // How many items the "Free drops" and "More pieces" rows show.
   rowLimit: 4,
 

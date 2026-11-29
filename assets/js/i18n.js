@@ -7,6 +7,7 @@ window.I18N = {
   en: {
     'a11y.skip': 'Skip to content',
     'nav.home': 'Home',
+    'nav.guides': 'Guides',
     'nav.menu': 'Menu',
     'lang.label': 'Language',
 
@@ -111,6 +112,13 @@ window.I18N = {
 
     'footer.disclaimer': 'Not affiliated with or endorsed by Rockstar Games or Take-Two Interactive.',
     'footer.help': 'Help',
+    'footer.guides': 'Installation guides',
+    'launch.next': 'Next release · FiveM',
+    'launch.out': 'Out now · FiveM',
+    'launch.description': 'Browse 189 add-ons in the Armory and customize magazines in-game.',
+    'launch.updates': 'Get updates on Discord',
+    'launch.product': 'View the pack',
+    'launch.guide': 'Setup guide',
     'footer.legal': 'Legal',
     'footer.support': 'Discord support',
     'footer.terms': 'Terms',
@@ -199,6 +207,7 @@ window.I18N = {
   es: {
     'a11y.skip': 'Saltar al contenido',
     'nav.home': 'Inicio',
+    'nav.guides': 'Guías',
     'nav.menu': 'Menú',
     'lang.label': 'Idioma',
 
@@ -303,6 +312,13 @@ window.I18N = {
 
     'footer.disclaimer': 'Sin relación con Rockstar Games ni Take-Two Interactive, ni respaldado por ellos.',
     'footer.help': 'Ayuda',
+    'footer.guides': 'Guías de instalación',
+    'launch.next': 'Próximo lanzamiento · FiveM',
+    'launch.out': 'Ya disponible · FiveM',
+    'launch.description': 'Explora 189 armas add-on en la Armería y personaliza los cargadores dentro del juego.',
+    'launch.updates': 'Novedades en Discord',
+    'launch.product': 'Ver el pack',
+    'launch.guide': 'Guía del pack',
     'footer.legal': 'Legal',
     'footer.support': 'Soporte en Discord',
     'footer.terms': 'Términos',
@@ -391,6 +407,7 @@ window.I18N = {
   pt: {
     'a11y.skip': 'Pular para o conteúdo',
     'nav.home': 'Início',
+    'nav.guides': 'Guias',
     'nav.menu': 'Menu',
     'lang.label': 'Idioma',
 
@@ -495,6 +512,13 @@ window.I18N = {
 
     'footer.disclaimer': 'Sem afiliação ou endosso da Rockstar Games ou da Take-Two Interactive.',
     'footer.help': 'Ajuda',
+    'footer.guides': 'Guias de instalação',
+    'launch.next': 'Próximo lançamento · FiveM',
+    'launch.out': 'Já disponível · FiveM',
+    'launch.description': 'Explore 189 armas add-on no Arsenal e customize os carregadores dentro do jogo.',
+    'launch.updates': 'Novidades no Discord',
+    'launch.product': 'Ver o pacote',
+    'launch.guide': 'Guia do pacote',
     'footer.legal': 'Legal',
     'footer.support': 'Suporte no Discord',
     'footer.terms': 'Termos',
