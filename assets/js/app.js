@@ -69,13 +69,6 @@
   function priceHtml(p) {
     if (isFree(p)) return esc(t('card.free'));
     var html = esc(money(p.total_price, p.currency));
-    var campaign = activeCampaign();
-    if (campaign && p.currency === 'USD' && Number(p.total_price) > 0 && !Number(p.discount) && !Number(p.sales_tax)) {
-      var total = Math.round(Number(p.total_price) * 100);
-      var discounted = (total - Math.round(total * campaign.percent / 100)) / 100;
-      return '<s>' + html + '</s> <span>' + esc(money(discounted, p.currency)) + '</span>' +
-        ' <small class="campaign-price">' + esc(t('cyber.price', { c: campaign.code })) + '</small>';
-    }
     if (Number(p.discount) > 0) html += ' <s>' + esc(money(Number(p.total_price) + Number(p.discount), p.currency)) + '</s>';
     return html;
   }
@@ -835,9 +828,9 @@
     el.hidden = !c;
     $('#foot-offer').hidden = !currentCall();
     el.innerHTML = c ? '<div class="wrap campaign-row"><div class="campaign-info">' +
-      '<strong>' + esc(t('cyber.title', { p: c.percent })) + '</strong><span>' + esc(t('cyber.until')) + ' ' + campaignEnd(c) + '</span></div>' +
+      '<strong>' + esc(t('campaign.title', { p: c.percent })) + '</strong><span>' + esc(t('campaign.until')) + ' ' + campaignEnd(c) + '</span></div>' +
       '<div class="campaign-actions"><button type="button" class="campaign-code" data-offer="copy" aria-label="' + esc(t('call.copy') + ' ' + c.code) + '">' +
-      '<code>' + esc(c.code) + '</code><span>' + esc(t('cyber.copy')) + '</span></button>' +
+      '<code>' + esc(c.code) + '</code><span>' + esc(t('campaign.copy')) + '</span></button>' +
       '<button type="button" class="campaign-call" data-offer="open" aria-haspopup="dialog" aria-controls="offer">' + ICON_CALL + esc(t('call.reopen')) + '</button></div></div>' : '';
   }
   function syncCampaign() {
@@ -901,17 +894,17 @@
     openOffer('call', callHtml(o));
   }
   function callHtml(o) {
-    var p = o.percent, cyber = o === C.campaign;
-    var perks = cyber ? '' : '<ul class="perks">' + [1, 2, 3].map(function (n) {
+    var p = o.percent, isCampaign = o === C.campaign;
+    var perks = isCampaign ? '' : '<ul class="perks">' + [1, 2, 3].map(function (n) {
       return '<li><b>' + esc(t('call.b' + n + '.t', { p: p })) + '</b><span>' + esc(t('call.b' + n + '.d')) + '</span></li>';
     }).join('') + '</ul>';
     return '<button type="button" class="x offer-x" data-offer="decline" aria-label="' + esc(t('call.close')) + '">✕</button>' +
-      '<div class="offer-copy"><h2 id="offer-h">' + esc(t(cyber ? 'cyber.title' : 'call.title', { p: p })) + '</h2>' +
+      '<div class="offer-copy"><h2 id="offer-h">' + esc(t(isCampaign ? 'campaign.title' : 'call.title', { p: p })) + '</h2>' +
       '<p class="offer-sub">' + esc(t('call.sub')) + '</p>' +
-      (cyber ? '<p class="offer-deadline">' + esc(t('cyber.until')) + ' ' + campaignEnd(o) + '</p>' : '') + perks +
+      (isCampaign ? '<p class="offer-deadline">' + esc(t('campaign.until')) + ' ' + campaignEnd(o) + '</p>' : '') + perks +
       '<div class="offer-code" id="offer-code" hidden><p class="tag">' + esc(t('call.got')) + '</p>' +
       '<div class="code-row"><code id="offer-code-v">' + esc(o.code) + '</code><button type="button" class="btn-2" data-offer="copy">' + esc(t('call.copy')) + '</button></div>' +
-      '<p class="small-note">' + esc(t('call.gotsub')) + '</p><button type="button" class="btn" data-offer="shop">' + esc(t('call.shop')) + '</button></div></div>' +
+      '<p class="small-note">' + esc(t(isCampaign ? 'campaign.gotsub' : 'call.gotsub')) + '</p><button type="button" class="btn" data-offer="shop">' + esc(t('call.shop')) + '</button></div></div>' +
       '<div class="phone"><div class="phone-screen"><span class="notch" aria-hidden="true"></span>' +
       '<div class="caller"><span class="avatar"><img src="assets/img/icon.svg" alt=""></span><b>313 Mods</b>' +
       '<small id="call-status">' + esc(t('call.calling')) + '<span class="ell" aria-hidden="true"><i>.</i><i>.</i><i>.</i></span></small></div>' +
@@ -929,7 +922,7 @@
     var b = $('#call-btns'); if (b) b.hidden = true;
     var perks = $('.offer-card .perks'); if (perks) perks.hidden = true;
     var code = $('#offer-code'); if (code) code.hidden = false;
-    var copy = $('[data-offer="copy"]'); if (copy) copy.focus();
+    var copy = $('#offer [data-offer="copy"]'); if (copy) copy.focus();
     applyCoupon(o.code, true);
   }
   function copyOfferCode(btn) {

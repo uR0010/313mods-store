@@ -24,6 +24,31 @@ button{font:inherit;color:inherit}
 .wrap{width:100%;max-width:1240px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 main{flex:1;outline:none}
 
+/* ---------- Winter background ---------- */
+body.christmas{isolation:isolate}
+.christmas::before,.christmas::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none}
+.christmas::before{
+  background:linear-gradient(180deg,#07060b38,#07060b0a 45%,#07060b9c),
+    url("../img/winter-forest.jpg") center center/100% 100% no-repeat;
+  opacity:.8;
+}
+.christmas::after{
+  background:
+    radial-gradient(circle at 24px 29px,#f4eeff80 0 1px,transparent 1.8px) 0 0/109px 163px,
+    radial-gradient(circle at 59px 92px,#d7baff60 0 1.4px,transparent 2.2px) 0 0/173px 233px;
+  mask-image:linear-gradient(90deg,#000,#000 6%,transparent 28%,transparent 72%,#000 94%,#000);
+}
+@media (prefers-reduced-motion:no-preference){
+  .christmas::after{animation:winter-snowfall 29s linear infinite}
+}
+@keyframes winter-snowfall{
+  to{background-position:109px 652px,-173px 466px}
+}
+@media (max-width:760px){
+  .christmas::before{background-size:100% 100%,100% auto;background-position:center,center top;opacity:.65}
+  .christmas::after{mask-image:linear-gradient(90deg,#000,transparent 18%,transparent 82%,#000)}
+}
+
 /* ---------- Buttons ---------- */
 .btn,.btn-2,.btn-ghost{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:700 14px/1.2 var(--f-hud);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;cursor:pointer;white-space:nowrap;border:0}
 .btn{background:var(--acc);color:var(--bg);padding:12px 20px;clip-path:var(--cham)}
@@ -68,7 +93,7 @@ main{flex:1;outline:none}
 @media (prefers-reduced-motion:no-preference){.ticker-track{animation:tick 40s linear infinite}}
 @keyframes tick{to{transform:translateX(-50%)}}
 
-/* ---------- Cyber offer ---------- */
+/* ---------- Campaign offer ---------- */
 #campaign{border-bottom:1px solid var(--line-strong);background:linear-gradient(100deg,#241437,#140D20 72%)}
 .campaign-row{display:flex;align-items:center;justify-content:space-between;gap:12px 22px;padding-block:10px}
 .campaign-info{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px}
@@ -83,7 +108,6 @@ main{flex:1;outline:none}
 .campaign-call{border:1px solid var(--line-strong);background:transparent;color:var(--hi)}
 .campaign-call:hover{background:rgba(155,107,255,.16)}
 .campaign-call svg{width:16px;height:16px;flex:none}
-.campaign-price{font:600 12px/1.4 var(--f-mono);color:var(--soft);white-space:nowrap}
 .foot-offer{width:max-content;padding:0;border:0;background:transparent;color:var(--soft);font:inherit;text-align:left;cursor:pointer}
 .foot-offer:hover{text-decoration:underline;color:var(--text)}
 @media (max-width:700px){

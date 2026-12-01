@@ -21,9 +21,10 @@ Web propia de 313 Mods conectada a Tebex con la Headless API. Los productos, pre
 |---|---|
 | `highlights`, `newDrop` | Paquetes destacados junto a MALE V1 y orden de las novedades debajo, respectivamente. |
 | `scriptsBundle` | ID del bundle 3 en 1 e IDs de sus tres productos. El ahorro frente a la compra por separado se calcula con los precios del catálogo. |
-| `campaign` | Franja, precios promocionales y llamada de Cyber durante la vigencia de `CYBER313`. Las fechas deben coincidir con las del cupón en Tebex. |
-| `welcomeOffer` | Llamada de primera visita fuera de Cyber. También se puede abrir desde el pie de la tienda. El cupón `WELCOME10` debe existir en Tebex. |
-| `basketGift` | Mensaje de regalo fuera de Cyber para quien abandona su cesta. El cupón `GIFT10` debe existir en Tebex. |
+| `campaign` | Franja y llamada con el cupón `XMAS313`. Las fechas deben coincidir con las de Tebex, que valida los productos elegibles en la cesta. |
+| `christmas` | Fechas del fondo de invierno y los detalles navideños. |
+| `welcomeOffer` | Llamada de primera visita fuera de la campaña. También se puede abrir desde el pie de la tienda. El cupón `WELCOME10` debe existir en Tebex. |
+| `basketGift` | Mensaje de regalo fuera de la campaña para quien abandona su cesta. El cupón `GIFT10` debe existir en Tebex. |
 
 Para ver las ventanas sin esperar: `https://313mods.shop/?preview=call` y `https://313mods.shop/?preview=gift`.
 

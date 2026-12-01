@@ -30,7 +30,7 @@ window.SITE_CONFIG = {
 
   christmas: {
     startsAt: '2026-12-01T00:00:00-03:30',
-    endsAt: '2027-01-01T00:00:00-03:30'
+    endsAt: '2027-01-01T20:10:00-03:30'
   },
 
   // How many items the "Free drops" and "More pieces" rows show.
@@ -42,9 +42,9 @@ window.SITE_CONFIG = {
 
   // Use the same start and expiry as the coupon in Tebex (Newfoundland standard time).
   campaign: {
-    code: 'CYBER313', percent: 30, delaySeconds: 6,
-    startsAt: '2026-11-22T13:54:00-03:30',
-    endsAt: '2026-12-01T13:54:00-03:30',
+    code: 'XMAS313', percent: 25, delaySeconds: 6,
+    startsAt: '2026-12-01T20:10:00-03:30',
+    endsAt: '2027-01-01T20:10:00-03:30',
     timeZone: 'America/St_Johns'
   },
 
