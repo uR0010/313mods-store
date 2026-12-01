@@ -422,13 +422,13 @@
         if (cat) cta = '<a class="btn" href="#/category/' + cat.id + '">' + esc(t(k + 'cta')) + '</a>';
         else if (state.cats) cta = '<a class="btn-2" href="' + esc(C.discordUrl) + '" target="_blank" rel="noopener">' + esc(t('hero.soon')) + '</a>';
       }
-      var hTag = i === 0 && state.view.name === 'home' ? 'h1' : 'h2';
+      var hTag = i === 0 && state.view.name === 'home' && !C.featuredRelease ? 'h1' : 'h2';
       var image = esc(s.image);
       var imageSources = s.target === 'featured' ? '' :
         ' srcset="' + image + '-960.webp 960w, ' + image + '.webp 1920w" sizes="(max-width: 760px) 100vw, 1240px"';
       var slideLabel = slides.length > 1 ? ' role="group" aria-roledescription="slide" aria-label="' + (i + 1) + ' / ' + slides.length + '"' : '';
       out += '<div class="slide' + (s.target === 'featured' ? ' slide-featured' : '') + (i === state.slide ? ' on' : '') + '"' + slideLabel + (i === state.slide ? '' : ' aria-hidden="true"') + '>' +
-        '<img class="bg" src="' + image + '.webp"' + imageSources + ' alt="" ' + (i === 0 ? 'fetchpriority="high"' : 'loading="lazy"') + '>' +
+        '<img class="bg" src="' + image + '.webp"' + imageSources + ' alt="" ' + (i === 0 && !C.featuredRelease ? 'fetchpriority="high"' : 'loading="lazy"') + '>' +
         '<div class="slide-copy"><p class="tag">' + esc(t(k + 'tag')) + '</p>' +
         '<' + hTag + '>' + esc(t(k + 'title')) + ' <span>' + esc(t(k + 'accent')) + '</span></' + hTag + '>' +
         '<p class="slide-sub">' + esc(t(k + 'sub')) + '</p>' +
@@ -564,26 +564,26 @@
       }).join('') + '</div></section>';
   }
 
-  function launchPreviewHtml() {
-    var preview = C.launchPreview;
-    if (!preview) return '';
-    var product = state.pkgs.find(function (p) { return preview.packageName.test(p.name); });
-    var action = product
-      ? '<a class="btn" href="#/package/' + esc(product.id) + '">' + esc(t('launch.product')) + '</a>'
+  function featuredReleaseHtml() {
+    var release = C.featuredRelease;
+    if (!release) return '';
+    var action = state.loading || state.byId[release.id]
+      ? '<a class="btn" href="#/package/' + esc(release.id) + '">' + esc(t('launch.product')) + '</a>'
       : '<a class="btn" href="' + esc(C.discordUrl) + '" target="_blank" rel="noopener">' + esc(t('launch.updates')) + '</a>';
 
     return '<section class="launch-preview" aria-labelledby="launch-title">' +
-      '<div class="launch-copy"><p class="launch-kicker">' + esc(t(product ? 'launch.out' : 'launch.next')) + '</p>' +
-      '<h2 id="launch-title">313 Weapon Pack V1</h2><p class="launch-desc">' + esc(t('launch.description')) + '</p>' +
+      '<div class="launch-copy"><p class="holiday-line"><span aria-hidden="true">❄</span> ' + esc(t('launch.christmas')) + '</p>' +
+      '<p class="launch-kicker">' + esc(t('launch.out')) + '</p>' +
+      '<h1 id="launch-title">313 Weapon Pack V1</h1><p class="launch-desc">' + esc(t('launch.description')) + '</p>' +
       '<div class="launch-actions">' + action +
-      '<a class="btn-2" href="' + esc(preview.guideUrl) + '" target="_blank" rel="noopener">' + esc(t('launch.guide')) + '</a></div></div>' +
-      '<div class="launch-art"><img src="' + esc(preview.image) + '" alt="" width="1280" height="720" loading="lazy" decoding="async"></div></section>';
+      '<a class="btn-2" href="' + esc(release.guideUrl) + '" target="_blank" rel="noopener">' + esc(t('launch.guide')) + '</a></div></div>' +
+      '<div class="launch-art"><img src="' + esc(release.image) + '" alt="" width="1280" height="720" fetchpriority="high" decoding="async"></div></section>';
   }
 
   function homeHtml() {
     var hero = heroHtml(), highlights = highlightsHtml();
-    var html = '<div class="wrap"><div class="home-top' + (hero && highlights ? ' with-highlights' : '') + '">' + hero + highlights + '</div>';
-    html += launchPreviewHtml();
+    var html = '<div class="wrap">' + featuredReleaseHtml() +
+      '<div class="home-top' + (hero && highlights ? ' with-highlights' : '') + '">' + hero + highlights + '</div>';
     if (state.loading) {
       html += '<div class="sec-h"><h2>' + esc(t('drop.title')) + '</h2></div><div class="grid">' + skeletonCards(4) + '</div>';
     } else {
@@ -841,9 +841,12 @@
       '<button type="button" class="campaign-call" data-offer="open" aria-haspopup="dialog" aria-controls="offer">' + ICON_CALL + esc(t('call.reopen')) + '</button></div></div>' : '';
   }
   function syncCampaign() {
+    var christmas = C.christmas, now = Date.now();
+    document.body.classList.toggle('christmas', !!christmas &&
+      now >= Date.parse(christmas.startsAt) && now < Date.parse(christmas.endsAt));
     var c = C.campaign;
     if (!c) return;
-    var active = activeCampaign(), now = Date.now(), ends = Date.parse(c.endsAt);
+    var active = activeCampaign(), ends = Date.parse(c.endsAt);
     if (campaignStatus !== active) {
       campaignStatus = active;
       if ((callOffer && callOffer !== currentCall()) || (active && offerOpen === 'gift')) closeOffer();
