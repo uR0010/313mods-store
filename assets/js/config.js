@@ -21,6 +21,14 @@ window.SITE_CONFIG = {
   // Published Tebex packages, shown in this order in New Releases.
   newDrop: [7829601, 7829613, 7829611, 7829624],
   scriptsBundle: { id: 7829624, includes: [7829601, 7829613, 7829611] },
+  wardrobeBundle: {
+    id: 7857101,
+    includes: [
+      { id: 7856697, label: '313 Female V1', showcase: 'https://youtu.be/YfvaPZ3PNQI' },
+      { id: 7810095, label: '313 Male V1', showcase: 'https://youtu.be/2zcp0c-Xm3E' }
+    ],
+    image: 'assets/img/wardrobe-bundle.jpg'
+  },
 
   featuredRelease: {
     id: 7842766,

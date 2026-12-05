@@ -545,6 +545,42 @@
     return '<p class="bundle-saving">' + esc(t('bundle.save', { p: money(bundle.save, bundle.pkg.currency) })) + '</p>';
   }
 
+  function wardrobeOfferHtml() {
+    var offer = C.wardrobeBundle;
+    if (!offer) return '';
+    var pkg = state.byId[offer.id];
+    var action = '<p class="wardrobe-status">' + esc(t('wardrobe.soon')) + '</p>';
+    if (pkg) {
+      var parts = offer.includes.map(function (item) { return state.byId[item.id]; });
+      var separate = parts.every(function (item) { return item && item.currency === pkg.currency; })
+        ? parts.reduce(function (sum, item) {
+          return sum + Number(item.total_price) + (Number(item.discount) || 0);
+        }, 0)
+        : 0;
+      var price = Number(pkg.total_price);
+      var savings = separate - price;
+      var percent = Math.round(savings / separate * 100);
+      var compare = savings > 0 && percent > 0
+        ? ' <s title="' + esc(t('wardrobe.separate')) + '">' + esc(money(separate, pkg.currency)) + '</s>' +
+          '<span>' + esc(t('wardrobe.percent', { n: percent })) + '</span>'
+        : '';
+      action = '<p class="wardrobe-price"><strong>' + esc(money(price, pkg.currency)) + '</strong>' + compare + '</p>' +
+        (compare ? bundleSavingHtml({ pkg: pkg, save: savings }) : '') +
+        '<div class="launch-actions"><a class="btn" href="#/package/' + esc(pkg.id) + '">' + esc(t('wardrobe.action')) + '</a></div>';
+    }
+    return '<section class="wardrobe-offer" aria-labelledby="wardrobe-title">' +
+      '<div class="wardrobe-copy"><p class="launch-kicker">' + esc(t('wardrobe.kicker')) + '</p>' +
+      '<h1 id="wardrobe-title">313 Wardrobe Bundle</h1>' +
+      '<p class="launch-desc">' + esc(t('wardrobe.description')) + '</p>' + action +
+      '<ul class="wardrobe-packs">' + offer.includes.map(function (item) {
+        var link = pkg && state.byId[item.id]
+          ? '<a href="#/package/' + esc(item.id) + '">' + esc(item.label) + '</a>'
+          : '<a href="' + esc(item.showcase) + '" target="_blank" rel="noopener">' + esc(t('wardrobe.watch', { pack: item.label })) + ' ↗</a>';
+        return '<li>' + link + '</li>';
+      }).join('') + '</ul></div>' +
+      '<img class="wardrobe-art" src="' + esc(offer.image) + '" alt="" width="1200" height="675" fetchpriority="high" decoding="async"></section>';
+  }
+
   function deliveryFaqHtml() {
     var faq = t('faq');
     if (!Array.isArray(faq)) faq = [];
@@ -564,18 +600,20 @@
       ? '<a class="btn" href="#/package/' + esc(release.id) + '">' + esc(t('launch.product')) + '</a>'
       : '<a class="btn" href="' + esc(C.discordUrl) + '" target="_blank" rel="noopener">' + esc(t('launch.updates')) + '</a>';
 
+    var heading = C.wardrobeBundle ? 'h2' : 'h1';
     return '<section class="launch-preview" aria-labelledby="launch-title">' +
       '<div class="launch-copy"><p class="holiday-line"><span aria-hidden="true">❄</span> ' + esc(t('launch.christmas')) + '</p>' +
       '<p class="launch-kicker">' + esc(t('launch.out')) + '</p>' +
-      '<h1 id="launch-title">313 Weapon Pack V1</h1><p class="launch-desc">' + esc(t('launch.description')) + '</p>' +
+      '<' + heading + ' id="launch-title">313 Weapon Pack V1</' + heading + '><p class="launch-desc">' + esc(t('launch.description')) + '</p>' +
       '<div class="launch-actions">' + action +
       '<a class="btn-2" href="' + esc(release.guideUrl) + '" target="_blank" rel="noopener">' + esc(t('launch.guide')) + '</a></div></div>' +
-      '<div class="launch-art"><img src="' + esc(release.image) + '" alt="" width="1280" height="720" fetchpriority="high" decoding="async"></div></section>';
+      '<div class="launch-art"><img src="' + esc(release.image) + '" alt="" width="1280" height="720" ' +
+      (C.wardrobeBundle ? 'loading="lazy"' : 'fetchpriority="high"') + ' decoding="async"></div></section>';
   }
 
   function homeHtml() {
     var hero = heroHtml(), highlights = highlightsHtml();
-    var html = '<div class="wrap">' + featuredReleaseHtml() +
+    var html = '<div class="wrap">' + wardrobeOfferHtml() + featuredReleaseHtml() +
       '<div class="home-top' + (hero && highlights ? ' with-highlights' : '') + '">' + hero + highlights + '</div>';
     if (state.loading) {
       html += '<div class="sec-h"><h2>' + esc(t('drop.title')) + '</h2></div><div class="grid">' + skeletonCards(4) + '</div>';

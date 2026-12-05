@@ -228,6 +228,27 @@ body.christmas{isolation:isolate}
 }
 
 /* ---------- Featured release ---------- */
+.wardrobe-offer{
+  display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);align-items:center;
+  gap:clamp(16px,3vw,38px);margin-top:20px;padding:clamp(16px,3vw,36px);
+  border:1px solid #8b57c4;border-radius:14px;
+  background:radial-gradient(ellipse at 80% 20%,#3c205e,transparent 70%),#120b1d;
+}
+.wardrobe-copy h1{margin:0;font:700 clamp(34px,4.6vw,62px)/.94 var(--f-hud);letter-spacing:-.035em;text-wrap:balance}
+.wardrobe-status{display:inline-block;margin:0;padding:.4em .8em;border:1px solid #b78cdf;border-radius:4px;background:#34204b;color:#f4dfff;font-weight:800}
+.wardrobe-price{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:0}
+.wardrobe-price strong{font:700 clamp(26px,3vw,38px)/1.2 var(--f-hud);color:#fff}
+.wardrobe-price s{color:#d6c1e8}
+.wardrobe-price span{padding:.35em .65em;border-radius:4px;background:#edd0ff;color:#261339;font-weight:800}
+.wardrobe-offer .bundle-saving{margin:6px 0 14px;color:#dfb8ff}
+.wardrobe-art{width:100%;height:auto;aspect-ratio:16/9;border:1px solid #71499a;border-radius:9px}
+.wardrobe-packs{display:flex;flex-wrap:wrap;gap:5px 16px;list-style:none;margin:12px 0 0;padding:0}
+.wardrobe-packs a{display:inline-flex;align-items:center;min-height:32px;color:#e8cbff;text-decoration:underline;text-underline-offset:.2em}
+@media (max-width:730px){
+  .wardrobe-offer{grid-template-columns:1fr}
+  .wardrobe-art{grid-row:1}
+}
+
 .launch-preview{
   display:grid;
   grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);
@@ -240,7 +261,7 @@ body.christmas{isolation:isolate}
   background:radial-gradient(ellipse at 84% 45%,#2B1646 0%,transparent 64%),linear-gradient(130deg,#120C1E,#0A0811 58%);
 }
 .launch-kicker{margin:0 0 9px;color:var(--hi);font:600 12px/1.35 var(--f-mono);letter-spacing:.08em;text-transform:uppercase}
-.launch-copy h1{margin:0;font:700 clamp(32px,5vw,64px)/1.02 var(--f-hud);letter-spacing:-.035em;text-wrap:balance}
+.launch-copy :is(h1,h2){margin:0;font:700 clamp(32px,5vw,64px)/1.02 var(--f-hud);letter-spacing:-.035em;text-wrap:balance}
 .launch-desc{max-width:38ch;margin:11px 0 18px;color:var(--soft)}
 .launch-actions{display:flex;flex-wrap:wrap;gap:8px}
 .launch-actions a{min-height:44px;white-space:normal;text-align:center}
